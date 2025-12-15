@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Papa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#0b0b0b;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Cinzel', serif;
+  overflow:hidden;
+}
+
+/* BEFORE image */
+#beforeImg{
+  position:fixed;
+  inset:0;
+  background:url('bike-before.png') no-repeat center bottom;
+  background-size:contain;
+  z-index:1;
+  transition:opacity 0.8s ease;
+}
+
+/* AFTER image */
+#afterImg{
+  position:fixed;
+  inset:0;
+  background:url('bike-after.png') no-repeat center bottom;
+  background-size:contain;
+  z-index:2;
+  opacity:0;
+  transition:opacity 0.6s ease, transform 1.2s ease;
+}
+
+/* Zoom effect */
+.zoom{
+  transform:scale(1.08);
+}
+
+/* Overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top, rgba(0,0,0,0.25), rgba(0,0,0,0.9));
+  z-index:3;
+  pointer-events:none;
+}
+
+/* High-quality headlight BEFORE start */
+#headlight{
+  position:fixed;
+  bottom:18vh;
+  left:50%;
+  transform:translateX(-50%);
+  width:200px;
+  height:200px;
+  background:radial-gradient(circle,
+    rgba(255,255,240,1),
+    rgba(255,255,200,0.4),
+    transparent 72%);
+  border-radius:50%;
+  z-index:4;
+  animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{opacity:0.6;}
+  to{opacity:1;}
+}
+
+/* Container */
+.container{
+  position:fixed;
+  left:50%;
+  bottom:16vh;
+  transform:translateX(-50%);
+  text-align:center;
+  z-index:9999;
+}
+
+/* Birthday text */
+h1{
+  color:#d4af37;
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  text-shadow:0 0 35px rgba(212,175,55,0.9);
+  opacity:0;
+  transform:scale(0.4);
+  transition:0.7s ease;
+  margin-bottom:16px;
+}
+
+h1.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* RE logo button */
+.logo-btn{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:url('re-logo.png') no-repeat center;
+  background-size:contain;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 0 45px rgba(212,175,55,0.8);
+}
+
+.logo-btn:active{
+  transform:scale(0.92);
+}
+
+/* Fireworks */
+.firework{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:#ffd700;
+  border-radius:50%;
+  animation:burst 1s ease-out forwards;
+  z-index:10;
+}
+
+@keyframes burst{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(18);opacity:0;}
+}
+
+/* Crackers */
+.cracker{
+  position:fixed;
+  font-size:2.6rem;
+  animation:crackerPop 1.2s ease-out forwards;
+  z-index:10;
+}
+
+@keyframes crackerPop{
+  from{transform:scale(0);opacity:1;}
+  to{transform:scale(1.6) rotate(25deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="beforeImg"></div>
+<div id="afterImg"></div>
+<div class="overlay"></div>
+<div id="headlight"></div>
+
+<div class="container">
+  <h1 id="title">Happy Birthday Papa</h1>
+  <button class="logo-btn" onclick="startBike()"></button>
+</div>
+
+<audio id="engineSound" src="engine.mp3"></audio>
+
+<script>
+function startBike(){
+  const sound = document.getElementById("engineSound");
+  sound.currentTime = 0;
+  sound.play();
+
+  // Text popup
+  document.getElementById("title").classList.add("show");
+
+  // Image transition
+  document.getElementById("beforeImg").style.opacity = 0;
+  const after = document.getElementById("afterImg");
+  after.style.opacity = 1;
+  after.classList.add("zoom");
+
+  // Remove headlight
+  document.getElementById("headlight").style.display = "none";
+
+  // Fireworks
+  for(let i=0;i<10;i++){
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random()*100 + "vw";
+    fw.style.top = Math.random()*50 + "vh";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+
+  // Crackers
+  for(let i=0;i<6;i++){
+    const cr = document.createElement("div");
+    cr.className = "cracker";
+    cr.innerHTML = "🎇";
+    cr.style.left = Math.random()*90 + "vw";
+    cr.style.top = Math.random()*70 + "vh";
+    document.body.appendChild(cr);
+    setTimeout(()=>cr.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>
